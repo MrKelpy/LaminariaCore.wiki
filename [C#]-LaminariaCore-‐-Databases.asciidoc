@@ -1,0 +1,505 @@
+= SQLDatabaseManager Class
+
+This class is used to manage one or multiple SQL Server databases. It is bound to an SQLServerConnector object and is used to manage the databases inside of it.
+
+== Constructor
+
+[source,csharp]
+----
+public SQLDatabaseManager(SQLServerConnector connector)
+----
+
+The general constructor for the `SQLDatabaseManager` class. It takes in an `SQLServerConnector` object and binds it to the class, allowing it to interact with the databases inside it.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `connector` | SQLServerConnector | The SQLServerConnector object to use.
+|===
+
+== Methods
+
+=== UseDatabase Method
+
+[source,csharp]
+----
+public bool UseDatabase(string name)
+----
+
+Switches the currently active database to the one specified.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `name` | string | The name of the database to use.
+|===
+
+.Returns
+|===
+| Type | Description
+| bool | Whether the switch was successful or not.
+|===
+
+=== ExportDatabase Method
+
+[source,csharp]
+----
+public void ExportDatabase(string name, string filepath)
+----
+
+Exports the specified database to the specified filepath.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `name` | string | The name of the database to backup.
+| `filepath` | string | The path to save the backup to.
+|===
+
+=== ImportDatabase Method
+
+[source,csharp]
+----
+public int ImportDatabase(string name, string filepath)
+----
+
+Imports the specified database from the specified filepath.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `name` | string | The name of the database to restore from.
+| `filepath` | string | The path to restore the backup from.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The number of rows affected.
+|===
+
+=== InsertInto Method (1/2)
+
+[source,csharp]
+----
+public bool InsertInto(string table, string[] fields, params dynamic[] values)
+----
+
+Performs a composite INSERT INTO query into the specified table, restricting the addition to specified fields and values.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to add the content into.
+| `fields` | string[] | The fields restricting the values to be added into the table.
+| `values` | dynamic[] | The values matching the restriction fields.
+|===
+
+.Returns
+|===
+| Type | Description
+| bool | Whether or not changes happened in the database.
+|===
+
+=== InsertInto Method (2/2)
+
+[source,csharp]
+----
+public bool InsertInto(string table, params dynamic[] values)
+----
+
+Performs a simple INSERT INTO query into the specified table, with the specified values. It assumes that you are inserting into all of the columns in the table. For a more specialized insert, use the first InsertInto method.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to add the values into.
+| `values` | dynamic[] | The values to add into the table.
+|===
+
+.Returns
+|===
+| Type | Description
+| bool | Whether or not changes happened in the database.
+|===
+
+=== DeleteFrom Method
+
+[source,csharp]
+----
+public int DeleteFrom(string table, string condition)
+----
+
+Performs a DELETE FROM query into the specified table, with the specified condition.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to delete the data from.
+| `condition` | string | A string specifying the condition for the entries to be deleted.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The number of rows affected.
+|===
+
+=== Update Method (1/2)
+
+[source,csharp]
+----
+public int Update(string table, string fieldToUpdate, dynamic value, string condition)
+----
+
+Updates all the fields in a set table, with the specified value, based on a condition.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to update the field of.
+| `fieldToUpdate` | string | The field to be updated.
+| `value` | dynamic | The value to add to the field.
+| `condition` | string | An optional search condition to narrow down field entries.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The number of rows affected.
+|===
+
+=== Update Method (2/2)
+
+[source,csharp]
+----
+public int Update(string table, string fieldToUpdate, dynamic value)
+----
+
+Updates all the fields in a set table, with the specified value.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to update the field of.
+| `fieldToUpdate` | string | The field to be updated.
+| `value` | dynamic | The value to add to the field.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The number of rows affected.
+|===
+
+=== Select Method (1/4)
+
+[source,csharp]
+----
+public List<string[]> Select(string[] fields, string table, string condition)
+----
+
+Performs a SELECT query into the specified table, with the specified fields and condition.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `fields` | string[] | The fields to select from the table.
+| `table` | string | The table to select the fields from.
+| `condition` | string | The condition to narrow down the results.
+|===
+
+.Returns
+|===
+| Type | Description
+| List<string[]> | A matrix containing the results.
+|===
+
+=== Select Method (2/4)
+
+[source,csharp]
+----
+public List<string[]> Select(string[] fields, string table)
+----
+
+Performs a SELECT query into the specified table, with the specified fields.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `fields` | string[] | The fields to select from the table.
+| `table` | string | The table to select the fields from.
+|===
+
+.Returns
+|===
+| Type | Description
+| List<string[]> | A matrix containing the results.
+|===
+
+=== Select Method (3/4)
+
+[source,csharp]
+----
+public List<string[]> Select(string table, string condition)
+----
+
+Performs a 'SELECT *' query into the specified table, with the specified condition.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to select the fields from.
+| `condition` | string | The condition to narrow down the results.
+|===
+
+.Returns
+|===
+| Type | Description
+| List<string[]> | A matrix containing the results.
+|===
+
+=== Select Method (4/4)
+
+[source,csharp]
+----
+public List<string[]> Select(string table)
+----
+
+Performs a 'SELECT *' query into the specified table.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `table` | string | The table to select the fields from.
+|===
+
+.Returns
+|===
+| Type | Description
+| List<string[]> | A matrix containing the results.
+|===
+
+=== SendQuery Method
+
+[source,csharp]
+----
+public List<string[]> SendQuery(string query)
+----
+
+Sends a command into the connected database. This is a general command that will return the query as a Matrix.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `query` | string | The MSSQL Statement to be sent to the database to query it.
+|===
+
+.Returns
+|===
+| Type | Description
+| List<string[]> | A Matrix with the results.
+|===
+
+=== SendNonQuery Method
+
+[source,csharp]
+----
+public int SendNonQuery(string query)
+----
+
+Sends a non-query (no expected results) instruction to the database.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `query` | string | The query to send.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The number of rows affected.
+|===
+
+=== RunSqlScript Method
+
+[source,csharp]
+----
+public int RunSqlScript(string filepath)
+----
+
+Reads the content of an SQL script and executes it through a transaction, separated by "GO" statements.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `filepath` | string | The filepath to the script.
+|===
+
+.Returns
+|===
+| Type | Description
+| int | The total number of rows affected.
+|===
+
+=== GetColumnsForTable Method
+
+[source,csharp]
+----
+public string[] GetColumnsForTable(string tableName)
+----
+
+Returns an array containing the names of all the tables in the database.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `tableName` | string | The name of the table to get the columns for.
+|===
+
+.Returns
+|===
+| Type | Description
+| string[] | The column names for the table.
+|===
+
+=== ArrayToQueryString Method
+
+[source,csharp]
+----
+public string ArrayToQueryString(params string[] array)
+----
+
+Converts an array of strings into a query string, with each element separated by a comma.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `array` | string[] | The array to be converted.
+|===
+
+.Returns
+|===
+| Type | Description
+| string | The query string to be used to specify the query objects.
+|===
+
+=== CreatePlaceholdersArrayString Method
+
+[source,csharp]
+----
+public string CreatePlaceholdersArrayString(int arraySize)
+----
+
+Creates all of the placeholders for a certain array about to be used in a query. The placeholders are in the format of @p0, @p1, @p2, etc with the aim of being replaced by the actual typed values in the array.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `arraySize` | int | The size of the array to convert into placeholders.
+|===
+
+.Returns
+|===
+| Type | Description
+| string | The string containing the placeholders for the array.
+|===
+
+=== AddValuesIntoCommand Method
+
+[source,csharp]
+----
+public void AddValuesIntoCommand(SqlCommand command, params dynamic[] values)
+----
+
+Adds the values into the command as parameters, with the placeholders being @p0, @p1, @p2, etc. This method is meant to be used alongside the `CreatePlaceholdersArrayString` method, to insert typed values into the query.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `command` | SqlCommand | The command to be sent to the server, with the placeholders.
+| `values` | dynamic[] | The values to be replaced by the placeholders.
+|===
+
+++++
+++++
+
+= SQLServerConnector Class
+
+This class is used to connect to a SQL Server database. It handles the connection and disconnection of the database and serves as the parent for other classes.
+
+Please note that this class should either be instantiated once across the program or the closing of the connections should be closely monitored.
+
+=== Constructor (1/3)
+
+[source,csharp]
+----
+public SQLServerConnector(string connectionString)
+----
+
+The "manual" constructor for the SQLServerConnector class. It takes in a connection string and connects to the database using it.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `connectionString` | string | SQL Server Formatted Connection String.
+|===
+
+=== Constructor (2/3)
+
+[source,csharp]
+----
+public SQLServerConnector(string server, database, username, password)
+----
+
+The "automatic" constructor for the SQLServerConnector class. It takes in server, database, username, and password to create the connection to the database.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `server` | string | The location of the server to connect to (IP)(ServerType).
+| `database` | string | The database name to use.
+| `username` | string | The username to authenticate as.
+| `password` | string | The password to use to connect.
+|===
+
+=== Constructor (3/3)
+
+[source,csharp]
+----
+public SQLServerConnector(string server, database)
+----
+
+The "automatic" constructor for the SQLServerConnector class. It takes in server and database and assumes the connection should be done through Windows Credentials.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `server` | string | The location of the server to connect to (IP)(ServerType).
+| `database` | string | The database name to use.
+|===
+
+=== Dispose Method
+
+[source,csharp]
+----
+public void Dispose()
+----
+
+Disposes of the connection to the database.
+
+=== ConnectTo Method
+
+[source,csharp]
+----
+private void ConnectTo(string connectionString)
+----
+
+Connects to an SQL Server given a connection string.
+
+.Parameters
+|===
+| Parameter | Type | Description
+| `connectionString` | string | SQL Server Formatted Connection String.
+|===
