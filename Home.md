@@ -15,6 +15,12 @@ LaminariaCore is a collection of libraries across many languages designed to be 
 > dotnet add package LaminariaCore-Winforms --version 1.0.0
 ```
 
+### [LaminariaCore - Databases]
+```bash
+> dotnet add package LaminariaCore-Databases --version 1.0.0
+```
+
+
 
 
 
